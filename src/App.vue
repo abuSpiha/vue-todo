@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref } from "vue";
+import { computed, ref } from "vue";
 import TaskForm from "./components/TaskForm.vue";
 import TasksList from "./components/TasksList.vue";
 import type { Task, TaskFilter } from "./types";
@@ -26,6 +26,11 @@ function toggleTaskCompletion(id: string) {
 function removeTask(id: string) {
   tasks.value = tasks.value.filter((task) => task.id !== id);
 }
+
+const getCompletedTasks = computed(() => {
+  return `${tasks.value.filter((task) => task.completed).length} /
+      ${tasks.value.length} tasks completed`;
+});
 </script>
 
 <template>
@@ -34,8 +39,7 @@ function removeTask(id: string) {
     <TaskForm @add-task="addTask" />
     <h3 v-if="tasks.length === 0">add tasks to get started</h3>
     <h3 v-else>
-      {{ tasks.filter((task) => task.completed).length }} /
-      {{ tasks.length }} tasks completed
+      {{ getCompletedTasks }}
     </h3>
     <div v-if="tasks.length > 0" class="button-container">
       <button
